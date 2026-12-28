@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE LIFE RESET — 2027</title>
+    <meta
+      name="description"
+      content="One day to rethink your life. One year to transform it. A private, local-first guided reflection and action-planning web app."
+    />
+    <meta name="theme-color" content="#101211" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply saved theme immediately before first paint to prevent flash.
+      (function () {
+        try {
+          var raw = localStorage.getItem('the-life-reset:v1:data');
+          var theme = 'dark';
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.profile && parsed.profile.theme) {
+              theme = parsed.profile.theme;
+            }
+          }
+          var resolved =
+            theme === 'system'
+              ? window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+              : theme;
+          document.documentElement.dataset.theme = resolved === 'light' ? 'light' : 'dark';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

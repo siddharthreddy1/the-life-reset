@@ -1,0 +1,12 @@
+THE LIFE RESET — ANTIGRAVITY STARTER KIT
+
+- README_FIRST.md
+- START_HERE.md
+- PRODUCT_SPEC.md
+- DESIGN_SPEC.md
+- TECHNICAL_SPEC.md
+- CONTENT_AND_PROMPTS.md
+- DEPLOYMENT.md
+- QA_CHECKLIST.md
+
+Open START_HERE.md and paste its single master instruction into Antigravity.
